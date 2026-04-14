@@ -1,0 +1,542 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.verify-otp-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    box-sizing: border-box;
+}
+
+.verify-otp-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-width: 450px;
+    width: 100%;
+    overflow: hidden;
+    animation: slideUp 0.5s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.verify-otp-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.verify-otp-header h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.verify-otp-header p {
+    margin: 0;
+    font-size: clamp(13px, 3vw, 15px);
+    opacity: 0.95;
+    line-height: 1.4;
+}
+
+.email-display {
+    background-color: #f0f4ff;
+    padding: clamp(12px, 3vw, 16px) clamp(16px, 4vw, 24px);
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+    word-break: break-all;
+}
+
+.email-display p {
+    margin: 0;
+    color: #666;
+    font-size: clamp(12px, 2.5vw, 14px);
+    line-height: 1.5;
+}
+
+.email-display strong {
+    color: #333;
+    font-weight: 700;
+}
+
+form {
+    padding: clamp(24px, 6vw, 40px);
+}
+
+.form-group {
+    margin-bottom: clamp(20px, 5vw, 28px);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+    font-size: clamp(13px, 2.5vw, 15px);
+    letter-spacing: 0.3px;
+}
+
+.otp-input {
+    width: 100%;
+    padding: clamp(12px, 2.5vw, 16px);
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: clamp(18px, 4vw, 28px);
+    text-align: center;
+    letter-spacing: clamp(4px, 2vw, 10px);
+    font-weight: 700;
+    font-family: 'Courier New', 'monospace';
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    min-height: 52px;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: #fafafa;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    background-color: white;
+    transform: translateY(-1px);
+}
+
+.otp-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.otp-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(11px, 2vw, 13px);
+    color: #999;
+    line-height: 1.4;
+}
+
+.alert {
+    padding: clamp(12px, 3vw, 16px);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(13px, 2.5vw, 15px);
+    animation: slideDown 0.3s ease-out;
+    line-height: 1.5;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+    border-radius: 8px;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+    border-radius: 8px;
+}
+
+.alert-icon {
+    font-size: clamp(16px, 4vw, 20px);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: clamp(12px, 3vw, 16px);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(102, 126, 234, 0.35);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top: 2.5px solid white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.resend-section {
+    text-align: center;
+    padding: clamp(16px, 4vw, 24px) 0;
+    margin-top: clamp(16px, 4vw, 24px);
+    border-top: 1px solid #e0e0e0;
+}
+
+.resend-section p {
+    margin: 0 0 clamp(8px, 2vw, 12px) 0;
+    color: #666;
+    font-size: clamp(13px, 2.5vw, 15px);
+    line-height: 1.5;
+}
+
+.resend-btn {
+    background-color: #f5f5f5;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: clamp(9px, 2vw, 12px) clamp(16px, 5vw, 24px);
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: clamp(13px, 2.5vw, 15px);
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+    letter-spacing: 0.3px;
+}
+
+.resend-btn:hover:not(:disabled) {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+.resend-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.resend-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    color: #999;
+}
+
+.security-tips {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe8cc 100%);
+    padding: clamp(16px, 4vw, 24px);
+    border-radius: 12px;
+    border-left: 4px solid #f57c00;
+    margin-top: clamp(16px, 4vw, 24px);
+}
+
+.security-tips h4 {
+    margin: 0 0 12px 0;
+    color: #e65100;
+    font-size: clamp(12px, 2.2vw, 14px);
+    font-weight: 600;
+}
+
+.security-tips ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.security-tips li {
+    padding: clamp(3px, 1vw, 5px) 0;
+    color: #e65100;
+    font-size: clamp(11px, 2vw, 13px);
+    line-height: 1.5;
+}
+
+.security-tips li:before {
+    content: '→';
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.verify-otp-footer {
+    text-align: center;
+    padding: clamp(16px, 4vw, 24px);
+    border-top: 1px solid #e0e0e0;
+}
+
+.verify-otp-footer p {
+    margin: 0;
+    color: #666;
+    font-size: clamp(13px, 2.5vw, 15px);
+    line-height: 1.6;
+}
+
+.back-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.back-link:active {
+    opacity: 0.8;
+}
+
+/* Extra Small Devices (320px - 374px) */
+@media (max-width: 374px) {
+    .verify-otp-container {
+        padding: 12px;
+    }
+
+    .verify-otp-card {
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .verify-otp-header {
+        padding: 24px 16px;
+    }
+
+    .verify-otp-header h1 {
+        font-size: 22px;
+    }
+
+    .email-display {
+        padding: 10px 12px;
+    }
+
+    form {
+        padding: 20px 16px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .otp-input {
+        padding: 12px;
+        font-size: 20px;
+        letter-spacing: 4px;
+    }
+
+    .alert {
+        padding: 10px 12px;
+    }
+}
+
+/* Small Phones (375px - 480px) */
+@media (width >= 375px) and (width <= 480px) {
+    .verify-otp-container {
+        padding: 14px;
+    }
+
+    .verify-otp-card {
+        border-radius: 14px;
+    }
+
+    .verify-otp-header {
+        padding: 28px 20px;
+    }
+
+    .verify-otp-header h1 {
+        font-size: 24px;
+    }
+
+    .email-display {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    form {
+        padding: 24px 20px;
+    }
+
+    .otp-input {
+        padding: 12px;
+        font-size: 22px;
+        letter-spacing: 6px;
+        min-height: 48px;
+    }
+
+    .submit-btn {
+        padding: 12px;
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    .resend-btn {
+        min-height: 44px;
+        padding: 10px 20px;
+    }
+}
+
+/* Medium Phones (481px - 600px) */
+@media (width >= 481px) and (width <= 600px) {
+    .verify-otp-container {
+        padding: 16px;
+    }
+
+    .verify-otp-header {
+        padding: 32px 24px;
+    }
+
+    form {
+        padding: 28px 24px;
+    }
+
+    .otp-input {
+        font-size: 24px;
+    }
+}
+
+/* Tablets (601px - 1024px) */
+@media (width >= 601px) and (width <= 1024px) {
+    .verify-otp-container {
+        padding: 24px;
+    }
+
+    .verify-otp-card {
+        max-width: 500px;
+    }
+
+    .otp-input:focus {
+        box-shadow: 0 0 0 5px rgba(102, 126, 234, 0.2);
+    }
+}
+
+/* Landscape Mode */
+@media (max-height: 600px) and (orientation: landscape) {
+    .verify-otp-container {
+        min-height: auto;
+        padding: 12px;
+    }
+
+    .verify-otp-card {
+        max-height: none;
+    }
+
+    .verify-otp-header {
+        padding: 16px 20px;
+    }
+
+    .verify-otp-header h1 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    form {
+        padding: 16px 20px;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .otp-input {
+        font-size: 18px;
+        min-height: 44px;
+    }
+}
+
+/* Large Desktop (1025px+) */
+@media (min-width: 1025px) {
+    .verify-otp-container {
+        padding: 32px;
+        background-attachment: fixed;
+    }
+
+    .verify-otp-card {
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .otp-input {
+        padding: 16px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .resend-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+}
+
+/* Very Large Desktop (2560px+) */
+@media (min-width: 2560px) {
+    .verify-otp-header h1 {
+        font-size: 42px;
+    }
+
+    .form-group label {
+        font-size: 18px;
+    }
+
+    .otp-input {
+        font-size: 32px;
+        padding: 18px;
+    }
+
+    .submit-btn {
+        font-size: 18px;
+        padding: 18px;
+    }
+}

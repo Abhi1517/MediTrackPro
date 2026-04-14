@@ -1,0 +1,326 @@
+.doctor-analytics {
+  animation: slideIn 0.3s ease-in;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.filters {
+  background: #f8f9fa;
+  padding: clamp(12px, 3vw, 20px);
+  border-radius: clamp(6px, 1vw, 10px);
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 16px);
+  flex-wrap: wrap;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: #34495e;
+  white-space: nowrap;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.filter-select {
+  padding: clamp(8px, 1.5vw, 12px) clamp(12px, 2vw, 16px);
+  border: 1px solid #ecf0f1;
+  border-radius: clamp(4px, 1vw, 8px);
+  font-size: clamp(12px, 2vw, 14px);
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: clamp(200px, 60vw, 250px);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.analytics-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: clamp(20px, 4vw, 32px);
+  border-radius: clamp(6px, 1vw, 10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.analytics-table thead {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+  color: white;
+}
+
+.analytics-table th {
+  padding: clamp(10px, 2vw, 16px) clamp(8px, 1.5vw, 12px);
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(11px, 1.8vw, 13px);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.analytics-table td {
+  padding: clamp(10px, 2vw, 14px) clamp(8px, 1.5vw, 12px);
+  border-bottom: 1px solid #ecf0f1;
+  color: #2c3e50;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.analytics-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.analytics-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.doctor-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.email {
+  color: #3498db;
+  font-size: clamp(11px, 1.8vw, 13px);
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+.specialization {
+  background: #e8f4f8;
+  padding: clamp(3px, 1vw, 6px) clamp(6px, 1.5vw, 10px);
+  border-radius: clamp(3px, 0.5vw, 6px);
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: #1a7285;
+  word-wrap: break-word;
+}
+
+.license {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(10px, 1.5vw, 12px);
+  color: #7f8c8d;
+  word-wrap: break-word;
+}
+
+.records,
+.patients {
+  text-align: center;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: clamp(4px, 1vw, 8px) clamp(8px, 1.5vw, 12px);
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: clamp(10px, 1.5vw, 12px);
+  background: #ecf0f1;
+  color: #34495e;
+}
+
+.badge-primary {
+  background: #d6eaf8;
+  color: #1e5a96;
+}
+
+.date {
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: #7f8c8d;
+  white-space: nowrap;
+}
+
+.analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 30vw, 200px), 1fr));
+  gap: clamp(12px, 3vw, 20px);
+  margin-top: clamp(20px, 4vw, 32px);
+}
+
+.summary-card {
+  background: linear-gradient(135deg, #ecf0f1 0%, #d5dbdb 100%);
+  padding: clamp(12px, 3vw, 20px);
+  border-radius: clamp(6px, 1vw, 10px);
+  text-align: center;
+  border-left: clamp(2px, 0.5vw, 4px) solid #3498db;
+}
+
+.summary-card h4 {
+  margin: 0 0 clamp(6px, 1vw, 10px) 0;
+  color: #34495e;
+  font-size: clamp(11px, 2vw, 13px);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-value {
+  margin: clamp(6px, 1vw, 10px) 0 clamp(3px, 0.5vw, 6px) 0;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.summary-card.summary-value {
+  margin: 0;
+}
+
+/* Responsive Design - Mobile First */
+
+/* Extra Small (320px - 374px) */
+@media (max-width: 374px) {
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group label {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: unset;
+    font-size: 12px;
+  }
+
+  .analytics-table {
+    font-size: 11px;
+  }
+
+  .analytics-table th,
+  .analytics-table td {
+    padding: 6px 4px;
+  }
+
+  .analytics-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .analytics-table-wrapper {
+    margin-bottom: 16px;
+  }
+}
+
+/* Small (375px - 480px) */
+@media (width >= 375px) and (width <= 480px) {
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .analytics-table {
+    font-size: 12px;
+  }
+
+  .analytics-table th,
+  .analytics-table td {
+    padding: 8px 6px;
+  }
+
+  .analytics-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Medium (481px - 768px) */
+@media (width >= 481px) and (width <= 768px) {
+  .filter-group {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .filter-select {
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .analytics-table {
+    font-size: 13px;
+  }
+
+  .analytics-table th,
+  .analytics-table td {
+    padding: 10px 8px;
+  }
+
+  .analytics-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large Tablet (769px - 1024px) */
+@media (width >= 769px) and (width <= 1024px) {
+  .filter-group {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .filter-select {
+    flex: 1;
+  }
+
+  .analytics-summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1025px) {
+  .filter-group {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .analytics-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Landscape orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+  .filters {
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+
+  .filter-group {
+    gap: 8px;
+  }
+
+  .filter-select {
+    min-width: 180px;
+  }
+
+  .analytics-table th,
+  .analytics-table td {
+    padding: 6px 4px;
+  }
+}
